@@ -1,0 +1,7 @@
+{
+  "name": "kairos-sapiens-demo",
+  "private": true,
+  "description": "Demo de Kairos Sapiens. Hecho en casa en Palanka Estudio.",
+  "scripts": { "test": "node test/smoke.js" },
+  "devDependencies": { "playwright": "^1.49.0" }
+}
