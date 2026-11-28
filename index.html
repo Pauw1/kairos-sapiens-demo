@@ -2,8 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kairos Sapiens</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kairos Sapiens · filosofía del momento presente</title>
+<meta name="description" content="Un libro de autoayuda te da la respuesta de otra persona. Una conversación te hace llegar a la tuya. Hecho en casa en Palanka Estudio.">
+<meta name="theme-color" content="#0d0d0d">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kairos Sapiens">
+<meta property="og:description" content="Un espacio para pensar junto a otre. Si traes algo que quieras mirar de frente, bienvenide.">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c9a96e' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='7' r='2.6' fill='%23c9a96e'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -52,9 +61,11 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     z-index: 100;
-    padding: 2rem;
+    padding: 2rem 1.25rem;
     transition: opacity 0.8s ease, transform 0.8s ease;
   }
 
@@ -146,10 +157,10 @@
 
   .item-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.5rem;
-    margin-bottom: 2rem;
-    max-height: 220px;
+    margin-bottom: 1.5rem;
+    max-height: 280px;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
@@ -179,6 +190,8 @@
 
   .item-label {
     font-family: 'DM Mono', monospace;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
     font-size: 0.55rem;
     color: var(--text-dim);
     letter-spacing: 0.1em;
@@ -204,6 +217,70 @@
   .enter-btn:hover {
     background: rgba(201, 169, 110, 0.08);
     border-color: var(--accent);
+  }
+
+  /* Crédito del estudio */
+  .studio {
+    margin-top: 1.6rem;
+    text-align: center;
+    animation: fadeIn 1.6s ease forwards;
+    opacity: 0;
+  }
+
+  .studio a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+    padding-bottom: 2px;
+  }
+
+  .studio a:hover,
+  .studio a:focus-visible { color: var(--accent-dim); border-bottom-color: var(--accent-dim); }
+
+  /* Error reintentable */
+  .error-card {
+    align-self: flex-start;
+    max-width: 680px;
+    background: var(--surface);
+    border: 1px solid #3d2a2a;
+    border-left: 2px solid #7d4a4a;
+    border-radius: 1px;
+    padding: 0.9rem 1.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .error-text {
+    font-size: 1rem;
+    font-weight: 300;
+    font-style: italic;
+    color: #b09696;
+  }
+
+  .error-card .copy-quote-btn { margin-top: 0; }
+
+  /* Párrafos dentro de las burbujas */
+  .msg-bubble p { margin: 0 0 0.7rem; }
+  .msg-bubble p:last-child { margin-bottom: 0; }
+
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .setup-card, .setup-disclaimer, .studio, .message, .quote-card {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 
   /* Chat screen */
@@ -520,6 +597,8 @@
 
   @media (max-width: 600px) {
     .setup-card { padding: 1.5rem; }
+    .item-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: 44vh; }
+    .studio a { font-size: 0.52rem; letter-spacing: 0.16em; }
     .messages { padding: 0.8rem; }
     .input-area { padding: 0.6rem 0.8rem; gap: 0.5rem; }
     .chat-header { padding: 0.6rem 0.8rem; }
@@ -586,7 +665,7 @@
   <div class="setup-disclaimer">
     <p>Kairos Sapiens no es entretenimiento.<br>Es un espacio para pensar junto a otre.</p>
     <p>Si buscas distracción, este no es tu lugar.<br>Si traes algo que quieras mirar de frente, bienvenide.</p>
-    <p class="demo-note">— Demo. No almacenamos ningún dato tuyo. —</p>
+    <p class="demo-note">— La conversación vive solo en esta pestaña: al cerrarla, se va. —</p>
   </div>
 
   <div class="setup-card">
@@ -642,6 +721,10 @@
     </div>
 
     <button class="enter-btn" onclick="startChat()">entrar →</button>
+  </div>
+
+  <div class="studio">
+    <a href="https://palanka.cl" target="_blank" rel="noopener">hecho en casa en Palanka Estudio</a>
   </div>
 </div>
 
@@ -824,6 +907,8 @@ CITA: [la frase aquí]
 
 Nada más después de la cita.`;
 
+const PROXY_URL = 'https://kairos-proxy.rojasgpaulina.workers.dev/';
+
 let selectedState = 'default';
 let userName = '';
 let conversationHistory = [];
@@ -881,13 +966,16 @@ Nombre con que te llama esta persona: ${userName}`;
 
   const greetingPrompt = `Saluda a ${userName} de manera breve y genuina. Pregúntale qué trae hoy. No más de 3-4 líneas. Natural, sin ceremonias.`;
 
+  clearError();
   showTyping();
-  const response = await callClaude(systemWithContext, [{ role: 'user', content: greetingPrompt }]);
+  const res = await callClaude(systemWithContext, [{ role: 'user', content: greetingPrompt }]);
   hideTyping();
 
-  addMessage('kairos', response);
+  if (!res.ok) { showError(kairosGreeting); return; }
+
+  addMessage('kairos', res.text);
   conversationHistory.push({ role: 'user', content: greetingPrompt });
-  conversationHistory.push({ role: 'assistant', content: response });
+  conversationHistory.push({ role: 'assistant', content: res.text });
 }
 
 async function sendMessage() {
@@ -912,9 +1000,7 @@ Mensajes restantes en esta sesión: ${state.limit - messageCount}`;
 
   conversationHistory.push({ role: 'user', content: text });
 
-  if (conversationHistory.length > 10) {
-    conversationHistory = conversationHistory.slice(-6);
-  }
+  conversationHistory = trimHistory(conversationHistory);
 
   // Warning 2 messages before limit
   if (messageCount === state.limit - 2 && !warningShown) {
@@ -922,23 +1008,72 @@ Mensajes restantes en esta sesión: ${state.limit - messageCount}`;
     conversationHistory[conversationHistory.length - 1].content += ' [NOTA INTERNA: Quedan 2 mensajes antes del cierre. Empieza a guiar hacia una síntesis natural, sin anunciarlo bruscamente.]';
   }
 
+  clearError();
   showTyping();
   isLoading = true;
   document.getElementById('sendBtn').disabled = true;
 
-  const response = await callClaude(systemWithContext, conversationHistory);
+  const res = await callClaude(systemWithContext, conversationHistory);
   hideTyping();
 
   isLoading = false;
   document.getElementById('sendBtn').disabled = false;
 
-  conversationHistory.push({ role: 'assistant', content: response });
-  addMessage('kairos', response);
+  if (!res.ok) {
+    // El turno de la persona queda en el historial: reintentar reenvía lo mismo.
+    // Y no le descontamos un mensaje por una caída de red.
+    messageCount--;
+    showError(() => retryTurn());
+    return;
+  }
 
-  // Auto-close at limit
+  conversationHistory.push({ role: 'assistant', content: res.text });
+  addMessage('kairos', res.text);
+
   if (messageCount >= state.limit) {
     setTimeout(() => autoCloseSession(), 800);
   }
+}
+
+// La API exige mensajes alternados empezando por 'user'. Recortamos siempre
+// en un borde de par para no dejar un 'assistant' huérfano al inicio.
+function trimHistory(history, max = 11) {
+  if (history.length <= max) return history;
+  let start = history.length - max;
+  while (start < history.length && history[start].role !== 'user') start++;
+  return history.slice(start);
+}
+
+// Reenvía el historial tal como está, sin volver a pintar el mensaje.
+async function retryTurn() {
+  if (isLoading || sessionClosed) return;
+  const state = STATES[selectedState];
+  messageCount++;
+
+  const systemWithContext = `${SYSTEM_PROMPT}
+
+CONTEXTO DE SESIÓN:
+Estado actual: ${state.persona}
+Nombre con que te llama esta persona: ${userName}
+Mensajes restantes en esta sesión: ${state.limit - messageCount}`;
+
+  clearError();
+  showTyping();
+  isLoading = true;
+  document.getElementById('sendBtn').disabled = true;
+
+  const res = await callClaude(systemWithContext, conversationHistory);
+  hideTyping();
+
+  isLoading = false;
+  document.getElementById('sendBtn').disabled = false;
+
+  if (!res.ok) { messageCount--; showError(() => retryTurn()); return; }
+
+  conversationHistory.push({ role: 'assistant', content: res.text });
+  addMessage('kairos', res.text);
+
+  if (messageCount >= state.limit) setTimeout(() => autoCloseSession(), 800);
 }
 
 async function autoCloseSession() {
@@ -956,20 +1091,29 @@ Nombre con que te llama esta persona: ${userName}`;
 
   conversationHistory.push({ role: 'user', content: closePrompt });
 
+  clearError();
   showTyping();
-  const response = await callClaude(systemWithContext, conversationHistory);
+  const res = await callClaude(systemWithContext, conversationHistory);
   hideTyping();
 
-  conversationHistory.push({ role: 'assistant', content: response });
+  if (!res.ok) {
+    // Sin cita no hay cierre: se deja la sesión abierta para reintentar.
+    sessionClosed = false;
+    conversationHistory.pop();
+    showError(() => autoCloseSession());
+    return;
+  }
 
-  const citeMatch = response.match(/CITA:\s*(.+)/i);
+  conversationHistory.push({ role: 'assistant', content: res.text });
+
+  const citeMatch = res.text.match(/CITA:\s*([\s\S]+)/i);
   if (citeMatch) {
-    const quoteText = citeMatch[1].trim().replace(/^["«]|["»]$/g, '');
-    const beforeQuote = response.replace(/CITA:\s*.+/i, '').trim();
+    const quoteText = citeMatch[1].trim().split('\n')[0].trim().replace(/^["«“]|["»”]$/g, '');
+    const beforeQuote = res.text.slice(0, citeMatch.index).trim();
     if (beforeQuote) addMessage('kairos', beforeQuote);
     addQuoteCard(quoteText);
   } else {
-    addMessage('kairos', response);
+    addMessage('kairos', res.text);
   }
 
   document.getElementById('msgInput').disabled = true;
@@ -988,24 +1132,33 @@ CONTEXTO DE SESIÓN:
 Estado actual: ${state.desc}
 Nombre con que te llama esta persona: ${userName}`;
 
-  const closePrompt = 'El usuario quiere cerrar la sesión. Genera la frase citable siguiendo exactamente el formato indicado: CITA: [frase]. Una despedida muy breve antes si lo sientes necesario, pero la cita es lo central.';
+  const closePrompt = 'La persona quiere cerrar la sesión. Genera la frase citable siguiendo exactamente el formato indicado: CITA: [frase]. Una despedida muy breve antes si lo sientes necesario, pero la cita es lo central.';
 
   conversationHistory.push({ role: 'user', content: closePrompt });
 
+  clearError();
   showTyping();
-  const response = await callClaude(systemWithContext, conversationHistory);
+  const res = await callClaude(systemWithContext, conversationHistory);
   hideTyping();
 
-  conversationHistory.push({ role: 'assistant', content: response });
+  if (!res.ok) {
+    // Sin cita no hay cierre: se deja la sesión abierta para reintentar.
+    sessionClosed = false;
+    conversationHistory.pop();
+    showError(() => closeSession());
+    return;
+  }
 
-  const citeMatch = response.match(/CITA:\s*(.+)/i);
+  conversationHistory.push({ role: 'assistant', content: res.text });
+
+  const citeMatch = res.text.match(/CITA:\s*([\s\S]+)/i);
   if (citeMatch) {
-    const quoteText = citeMatch[1].trim().replace(/^["«]|["»]$/g, '');
-    const beforeQuote = response.replace(/CITA:\s*.+/i, '').trim();
+    const quoteText = citeMatch[1].trim().split('\n')[0].trim().replace(/^["«“]|["»”]$/g, '');
+    const beforeQuote = res.text.slice(0, citeMatch.index).trim();
     if (beforeQuote) addMessage('kairos', beforeQuote);
     addQuoteCard(quoteText);
   } else {
-    addMessage('kairos', response);
+    addMessage('kairos', res.text);
   }
 
   document.getElementById('msgInput').disabled = true;
@@ -1019,10 +1172,15 @@ function addQuoteCard(text) {
   card.className = 'quote-card';
   card.innerHTML = `
     <div class="quote-label">— frase del día —</div>
-    <div class="quote-text">"${text}"</div>
+    <div class="quote-text">"${escapeHTML(text)}"</div>
     <div class="quote-attribution">Kairos Sapiens</div>
-    <button class="copy-quote-btn" onclick="copyQuote('${text.replace(/'/g, "\\'")}', this)">copiar cita</button>
   `;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy-quote-btn';
+  btn.textContent = 'copiar cita';
+  btn.addEventListener('click', () => copyQuote(text, btn));
+  card.appendChild(btn);
   messages.appendChild(card);
   messages.scrollTop = messages.scrollHeight;
 }
@@ -1039,22 +1197,62 @@ function addMessage(role, text) {
   const msg = document.createElement('div');
   msg.className = `message ${role}`;
 
-  const roleName = role === 'kairos' ? 'kairos sapiens' : userName;
-  msg.innerHTML = `
-    <div class="msg-role">${roleName}</div>
-    <div class="msg-bubble">${formatText(text)}</div>
-  `;
+  const roleEl = document.createElement('div');
+  roleEl.className = 'msg-role';
+  roleEl.textContent = role === 'kairos' ? 'kairos sapiens' : userName;
+
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.innerHTML = formatText(text);
+
+  msg.append(roleEl, bubble);
 
   messages.appendChild(msg);
   messages.scrollTop = messages.scrollHeight;
 }
 
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+// Escapa primero y recién ahí aplica el formato: ni el texto del modelo ni el
+// de la persona se interpretan como HTML.
 function formatText(text) {
-  return text
-    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em>$1</em>')
-    .replace(/\n\n/g, '</p><p>')
-    .replace(/\n/g, '<br>');
+  return escapeHTML(text)
+    .split(/\n{2,}/)
+    .map(p => '<p>' + p.replace(/\n/g, '<br>') + '</p>')
+    .join('')
+    .replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\n]+?)\*/g, '$1<em>$2</em>');
+}
+
+let errorEl = null;
+function showError(onRetry) {
+  clearError();
+  errorEl = document.createElement('div');
+  errorEl.className = 'error-card';
+  errorEl.setAttribute('role', 'alert');
+
+  const txt = document.createElement('div');
+  txt.className = 'error-text';
+  txt.textContent = 'Se cortó la conexión con Kairos.';
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy-quote-btn';
+  btn.textContent = 'reintentar';
+  btn.addEventListener('click', () => { clearError(); onRetry(); });
+
+  errorEl.append(txt, btn);
+  const messages = document.getElementById('messages');
+  messages.appendChild(errorEl);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function clearError() {
+  if (errorEl) { errorEl.remove(); errorEl = null; }
 }
 
 let typingEl = null;
@@ -1078,18 +1276,34 @@ function hideTyping() {
   if (typingEl) { typingEl.remove(); typingEl = null; }
 }
 
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+// Devuelve {ok, text} o {ok:false}. Un error nunca se disfraza de respuesta de
+// Kairos ni entra al historial: envenenaría el contexto del resto de la sesión.
 async function callClaude(system, messages) {
-  try {
-    const response = await fetch('https://kairos-proxy.rojasgpaulina.workers.dev/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ system, messages })
-    });
-    const data = await response.json();
-    return data.text || 'Algo se perdió en el camino. ¿Lo intentamos de nuevo?';
-  } catch (e) {
-    return 'Hubo un error de conexión. ¿Lo intentamos de nuevo?';
+  for (let intento = 0; intento <= 2; intento++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 45000);
+    try {
+      const response = await fetch(PROXY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ system, messages }),
+        signal: ctrl.signal
+      });
+      if (!response.ok) throw new Error('el servidor respondió ' + response.status);
+
+      const data = await response.json();
+      const text = (data.text || '').trim();
+      if (!text) throw new Error('respuesta vacía');
+      return { ok: true, text };
+    } catch (e) {
+      if (intento < 2) await sleep(700 * Math.pow(2, intento));
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  return { ok: false };
 }
 
 function newSession() {
